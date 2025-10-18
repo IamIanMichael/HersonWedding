@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wedding Invitation</title>
+
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- React + ReactDOM (UMD builds) -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+  <!-- Babel for in-browser JSX transform (development only) -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="antialiased">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    // Wedding Invitation — Single-file React component using CDN React + Babel
+    // Replace placeholders (BRIDE_NAME, VENUE, DATE, TIME, CONTACT_EMAIL) with real values.
+
+    function WeddingInvitation() {
+      const [rsvp, setRsvp] = useState({name: "", email: "", attending: "Yes", message: ""});
+      const [submitted, setSubmitted] = useState(false);
+      const [openDetails, setOpenDetails] = useState(false);
+
+      const handleChange = (e) => {
+        const {name, value} = e.target;
+        setRsvp((s) => ({...s, [name]: value}));
+      };
+
+      const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        // Simple client-side validation
+        if (!rsvp.name || !rsvp.email) {
+          alert("Please fill your name and email.");
+          return;
+        }
+
+        // This example uses FormSubmit (no-backend) — replace the action email below.
+        // If you prefer EmailJS or a backend, replace with your service endpoint.
+        try {
+          // Submit to FormSubmit using a POST request
+          await fetch("https://formsubmit.co/ajax/REPLACE_WITH_YOUR_EMAIL@example.com", {
+            method: "POST",
+            headers: {"Content-Type": "application/json", "Accept": "application/json"},
+            body: JSON.stringify({
+              name: rsvp.name,
+              email: rsvp.email,
+              attending: rsvp.attending,
+              message: rsvp.message,
+            }),
+          });
+
+          setSubmitted(true);
+        } catch (err) {
+          console.error(err);
+          alert("Unable to send RSVP. You can also email us at REPLACE_WITH_YOUR_EMAIL@example.com");
+        }
+      };
+
+      return (
+        <div className="min-h-screen bg-gradient-to-b from-pink-50 via-white to-amber-50 p-6 flex items-center justify-center">
+          <div className="max-w-4xl w-full bg-white/80 backdrop-blur-md rounded-2xl shadow-2xl overflow-hidden">
+            <div className="grid md:grid-cols-2">
+              {/* LEFT: Hero image */}
+              <div className="relative h-80 md:h-auto">
+                <img
+                  src="https://images.unsplash.com/photo-1509460913899-0b9b5f6eb2a7?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder"
+                  alt="couple"
+                  className="object-cover w-full h-full"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                <div className="absolute bottom-6 left-6 text-white">
+                  <h2 className="text-3xl font-serif">Michael Ian</h2>
+                  <p className="text-xl">&amp; [BRIDE NAME]</p>
+                </div>
+              </div>
+
+              {/* RIGHT: Invitation content */}
+              <div className="p-8 md:p-12">
+                <header className="text-center">
+                  <p className="text-sm uppercase tracking-widest text-rose-600">You are invited</p>
+                  <h1 className="text-4xl font-extrabold mt-2 font-serif">The Wedding of</h1>
+                  <p className="text-2xl mt-2 font-serif">Herson Admana &amp; [BRIDE NAME]</p>
+                </header>
+
+                <section className="mt-6 text-center space-y-4">
+                  <p className="text-gray-700">
+                    <strong>Date:</strong> <span className="font-medium">Saturday, 15 February 2025</span>
+                  </p>
+                  <p className="text-gray-700">
+                    <strong>Time:</strong> <span className="font-medium">3:00 PM</span>
+                  </p>
+                  <p className="text-gray-700">
+                    <strong>Venue:</strong> <span className="font-medium">St. Michael's Parish Church, Cebu City</span>
+                  </p>
+
+                  <div className="mt-4">
+                    <button
+                      onClick={() => setOpenDetails((s) => !s)}
+                      className="inline-block px-5 py-2 rounded-full border border-rose-400 text-rose-600 hover:bg-rose-50 transition"
+                    >
+                      {openDetails ? "Hide Details" : "View More Details"}
+                    </button>
+                  </div>
+
+                  {openDetails && (
+                    <div className="mt-4 text-left bg-rose-50 p-4 rounded-lg text-sm text-gray-700">
+                      <p><strong>Reception:</strong> The Grand Pavilion, Waterfront Hotel Cebu — immediately after the ceremony.</p>
+                      <p className="mt-2">Dress code: Formal / Cocktail</p>
+                      <p className="mt-2">Parking available on site. For questions contact <a href="mailto:REPLACE_WITH_YOUR_EMAIL@example.com" className="underline">REPLACE_WITH_YOUR_EMAIL@example.com</a>.</p>
+                    </div>
+                  )}
+                </section>
+
+                <hr className="my-6" />
+
+                {/* RSVP Form */}
+                <div>
+                  <h3 className="text-lg font-semibold">RSVP</h3>
+
+                  {!submitted ? (
+                    <form onSubmit={handleSubmit} className="mt-4 space-y-3">
+                      <div>
+                        <label className="text-sm">Name</label>
+                        <input
+                          name="name"
+                          value={rsvp.name}
+                          onChange={handleChange}
+                          className="w-full mt-1 p-2 rounded-md border"
+                          placeholder="Your full name"
+                          required
+                        />
+                      </div>
+
+                      <div>
+                        <label className="text-sm">Email</label>
+                        <input
+                          name="email"
+                          type="email"
+                          value={rsvp.email}
+                          onChange={handleChange}
+                          className="w-full mt-1 p-2 rounded-md border"
+                          placeholder="your@email.com"
+                          required
+                        />
+                      </div>
+
+                      <div>
+                        <label className="text-sm">Will you attend?</label>
+                        <select
+                          name="attending"
+                          value={rsvp.attending}
+                          onChange={handleChange}
+                          className="w-full mt-1 p-2 rounded-md border"
+                        >
+                          <option>Yes</option>
+                          <option>No</option>
+                          <option>Maybe</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="text-sm">Message (optional)</label>
+                        <textarea
+                          name="message"
+                          value={rsvp.message}
+                          onChange={handleChange}
+                          className="w-full mt-1 p-2 rounded-md border"
+                          rows={3}
+                          placeholder="A short note or dietary restrictions"
+                        />
+                      </div>
+
+                      <div className="flex items-center gap-3">
+                        <button type="submit" className="px-4 py-2 rounded-md bg-rose-600 text-white font-medium">
+                          Send RSVP
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => setRsvp({name: "", email: "", attending: "Yes", message: ""})}
+                          className="px-3 py-2 rounded-md border"
+                        >
+                          Clear
+                        </button>
+                      </div>
+                    </form>
+                  ) : (
+                    <div className="mt-4 p-4 rounded-md bg-emerald-50 text-emerald-800">
+                      Thank you — your RSVP has been sent. We look forward to celebrating with you!
+                    </div>
+                  )}
+                </div>
+
+                <footer className="mt-6 text-center text-sm text-gray-600">
+                  <p>Questions? Contact <a href="mailto:ianmichaelcatindoy.com" className="underline">Hersonadmana@gmail.com</a></p>
+                </footer>
+              </div>
+            </div>
+
+            {/* Bottom: small gallery / timeline */}
+            <div className="p-6 bg-gradient-to-t from-white/40 to-transparent">
+              <div className="max-w-3xl mx-auto text-center">
+                <h4 className="font-semibold">Our Story</h4>
+                <p className="mt-2 text-gray-700 text-sm">Met during summer — fell in love over coffee. Join us as we start the next chapter together.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // Mount the component
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<WeddingInvitation />);
+  </script>
+</body>
+</html>
